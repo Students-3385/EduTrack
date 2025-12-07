@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Learning Progress Tracker</title>
+    <style>
+        /* === COMPLETE CSS === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        /* Login Page */
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            margin: 0 auto;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .logo h1 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 2.2em;
+        }
+
+        .logo p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .role-option {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .role-option input {
+            display: none;
+        }
+
+        .role-option span {
+            display: block;
+            padding: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .role-option input:checked + span {
+            border-color: #667eea;
+            background: #f0f4ff;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .progress-bar {
+            background: #e1e5e9;
+            border-radius: 10px;
+            height: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Table Styles */
+        .data-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-content {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Chart Styles */
+        .chart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .chart {
+            height: 300px;
+            background: linear-gradient(180deg, #f8f9fa, #ffffff);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .chart-bar {
+            display: inline-block;
+            width: 40px;
+            margin: 0 10px;
+            background: linear-gradient(to top, #667eea, #764ba2);
+            border-radius: 5px 5px 0 0;
+            position: absolute;
+            bottom: 0;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 4px solid #667eea;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .badge-primary { background: #cce5ff; color: #004085; }
+
+        /* Grade Edit Styles */
+        .grade-edit-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .grade-edit-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .grade-history {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 14px;
+        }
+
+        /* Feedback Styles */
+        .feedback-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-container {
+                padding: 20px 10px;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- === LOGIN PAGE === -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>🎓 EduTrack</h1>
+                <p>Learning Progress Tracker</p>
+            </div>
+            
+            <form class="login-form" onsubmit="loginUser(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Role</label>
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="teacher" checked>
+                            <span>👨‍🏫 Teacher</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="student">
+                            <span>👨‍🎓 Student</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin">
+                            <span>⚙ Admin</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">Login to EduTrack</button>
+            </form>
+            
+            <div class="login-footer">
+                <a href="#" onclick="showNotification('Password reset link sent to registered email', 'info')">Forgot Password?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- === TEACHER DASHBOARD === -->
+    <div id="teacherDashboard" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">🎓 Teacher Dashboard</div>
+                <div class="nav-links">
+                    <a class="active" onclick="showPage('teacherDashboard')">🏠 Dashboard</a>
+                    <a onclick="showPage('gradeInput')">📝 Enter Grades</a>
+                    <a onclick="showPage('progressReports')">📊 Reports</a>
+                    <a onclick="showPage('notifications')">🔔 Notifications</a>
+                    <a onclick="showPage('teacherFeedback')">💬 Feedback</a>
+                    <a onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="welcome-section">
+                <h1 id="teacherWelcome">Welcome, Mr. Sharma!</h1>
+                <p>Subject Department | Class A & B</p>
+                <div style="display: flex; gap: 20px; margin-top: 15px;">
+                    <span class="badge badge-primary">📅 Today's Schedule: 3 Classes</span>
+                    <span class="badge badge-success">📊 85% Average Attendance</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <div class="stat-number">45</div>
+                    <p>Active in your classes</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%"></div>
+                    </div>
+                    <small>90% Active this week</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <div class="stat-number">78%</div>
+                    <p>Class performance</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                    <small>+2% from last month</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Grading</h3>
+                    <div class="stat-number">12</div>
+                    <p>Assignments to grade</p>
+                    <button class="btn-primary" style="margin-top: 10px;" onclick="showPage('gradeInput')">Grade Now</button>
+                </div>
+                <div class="stat-card">
+                    <h3>Attendance Rate</h3>
+                    <div class="stat-number">92%</div>
+                    <p>This month</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%"></div>
+                    </div>
+                    <small>5 students absent today</small>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <span>Student Performance Overview</span>
+                    <button class="btn-secondary" onclick="exportData()">📥 Export Data</button>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Subject 1</th>
+                                <th>Subject 2</th>
+                                <th>Subject 3</th>
+                                <th>Overall Progress</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable">
+                            <!-- Data loaded by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📈 Class Performance Trend (Last 6 Months)</h3>
+                <div class="chart" id="performanceChart">
+                    <!-- Chart bars will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === GRADE INPUT PAGE === -->
+    <div id="gradeInput" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">📝 Enter Grades</div>
+                <div class="nav-links">
+                    <a onclick="showPage('teacherDashboard')">🏠 Dashboard</a>
+                    <a class="active" onclick="showPage('gradeInput')">📝 Enter Grades</a>
+                    <a onclick="showPage('progressReports')">📊 Reports</a>
+                    <a onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('teacherDashboard')">← Back to Dashboard</button>
+                <h2>📝 Grade Management System</h2>
+            </div>
+
+            <div class="form-container">
+                <h3>Enter New Grades</h3>
+                <form onsubmit="submitGrades(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select id="subjectSelect" required onchange="loadStudentsForSubject()">
+                                <option value="">Select Subject</option>
+                                <option value="Subject 1">Subject 1</option>
+                                <option value="Subject 2">Subject 2</option>
+                                <option value="Subject 3">Subject 3</option>
+                                <option value="Subject 4">Subject 4</option>
+                                <option value="Subject 5">Subject 5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Assignment Type</label>
+                            <select id="assignmentType" required>
+                                <option value="">Select Type</option>
+                                <option value="quiz">Weekly Quiz</option>
+                                <option value="test">Unit Test</option>
+                                <option value="project">Project</option>
+                                <option value="homework">Homework</option>
+                                <option value="final">Final Exam</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Maximum Marks</label>
+                            <input type="number" id="maxMarks" value="100" min="1" max="200" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student Grades</label>
+                        <div style="max-height: 400px; overflow-y: auto; border: 1px solid #e1e5e9; border-radius: 8px; padding: 15px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Roll No</th>
+                                        <th>Grade (0-100)</th>
+                                        <th>Status</th>
+                                        <th>History</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gradeTable">
+                                    <tr>
+                                        <td>Name 1</td>
+                                        <td>101</td>
+                                        <td><input type="number" class="grade-input" min="0" max="100" value="85" onchange="showGradeEditWarning(this)"></td>
+                                        <td><span class="badge badge-success">Submitted</span></td>
+                                        <td><button class="btn-secondary" onclick="viewGradeHistory('Name 1 Doe', 'math')">View History</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Name 2</td>
+                                        <td>102</td>
+                                        <td><input type="number" class="grade-input" min="0" max="100" value="92" onchange="showGradeEditWarning(this)"></td>
+                                        <td><span class="badge badge-success">Submitted</span></td>
+                                        <td><button class="btn-secondary" onclick="viewGradeHistory('Jane Smith', 'math')">View History</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Name 3</td>
+                                        <td>103</td>
+                                        <td><input type="number" class="grade-input" min="0" max="100" value="78" onchange="showGradeEditWarning(this)"></td>
+                                        <td><span class="badge badge-warning">Late Submission</span></td>
+                                        <td><button class="btn-secondary" onclick="viewGradeHistory('Mike Name 1son', 'math')">View History</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Name 4</td>
+                                        <td>104</td>
+                                        <td><input type="number" class="grade-input" min="0" max="100" value="" placeholder="Enter grade"></td>
+                                        <td><span class="badge badge-danger">Not Submitted</span></td>
+                                        <td><button class="btn-secondary" onclick="viewGradeHistory('Sarah Brown', 'math')">View History</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teacher Comments (Optional)</label>
+                        <textarea id="teacherComments" rows="3" placeholder="Add general comments for this assignment..." style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px;"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <button type="submit" class="btn-primary">💾 Save All Grades</button>
+                        <button type="button" class="btn-secondary" onclick="previewGrades()">👁️ Preview</button>
+                        <button type="button" class="btn-warning" onclick="clearForm()">🗑️ Clear Form</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="data-table" style="margin-top: 30px;">
+                <div class="table-header">📋 Recently Graded Assignments</div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Assignment</th>
+                                <th>Date Graded</th>
+                                <th>Average Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Subject 1</td>
+                                <td>Algebra Quiz #3</td>
+                                <td>2025-11-30</td>
+                                <td>84%</td>
+                                <td><button class="btn-secondary" onclick="editGrades('math_quiz_3')">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Subject 2</td>
+                                <td>Chemistry Lab Report</td>
+                                <td>2025-11-28</td>
+                                <td>76%</td>
+                                <td><button class="btn-secondary" onclick="editGrades('science_lab')">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Subject 3</td>
+                                <td>Essay Writing</td>
+                                <td>2025-11-25</td>
+                                <td>88%</td>
+                                <td><button class="btn-secondary" onclick="editGrades('english_essay')">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PROGRESS REPORTS PAGE === -->
+    <div id="progressReports" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">📊 Progress Reports</div>
+                <div class="nav-links">
+                    <a onclick="showPage('teacherDashboard')">🏠 Dashboard</a>
+                    <a onclick="showPage('gradeInput')">📝 Enter Grades</a>
+                    <a class="active" onclick="showPage('progressReports')">📊 Reports</a>
+                    <a onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('teacherDashboard')">← Back to Dashboard</button>
+                <h2>📊 Academic Performance Analytics</h2>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 30px;">
+                <div class="form-group">
+                    <label>Select Class</label>
+                    <select onchange="loadClassReport(this.value)">
+                        <option value="10A">Class A</option>
+                        <option value="10B">Class B</option>
+                        <option value="all">All Classes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Time Period</label>
+                    <select onchange="updateReportPeriod(this.value)">
+                        <option value="30">Last 30 Days</option>
+                        <option value="90" selected>Last 3 Months</option>
+                        <option value="180">Last 6 Months</option>
+                        <option value="365">This Academic Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Report Type</label>
+                    <select>
+                        <option>Summary Report</option>
+                        <option>Detailed Analysis</option>
+                        <option>Comparative Report</option>
+                        <option>Parent Report</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Class Average</h3>
+                    <div class="stat-number">78.5%</div>
+                    <p>Overall Performance</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78.5%"></div>
+                    </div>
+                    <small>+2.3% from previous period</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Top Performer</h3>
+                    <div class="stat-number">Jane Smith</div>
+                    <p>Average: 92%</p>
+                    <span class="badge badge-success">Excellent</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Needs Attention</h3>
+                    <div class="stat-number">3 Students</div>
+                    <p>Below 60% average</p>
+                    <button class="btn-warning" onclick="showAtRiskStudents()">View List</button>
+                </div>
+                <div class="stat-card">
+                    <h3>Attendance Rate</h3>
+                    <div class="stat-number">94.2%</div>
+                    <p>Class attendance</p>
+                    <span class="badge badge-success">Good</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Subject-wise Performance Distribution</h3>
+                <div class="chart" id="subjectChart">
+                    <!-- Chart will be generated -->
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <span>Detailed Student Performance</span>
+                    <div>
+                        <button class="btn-secondary" onclick="printReport()">🖨️ Print Report</button>
+                        <button class="btn-primary" onclick="generatePDF()">📄 Generate PDF</button>
+                    </div>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject 1</th>
+                                <th>Subject 2</th>
+                                <th>Subject 3</th>
+                                <th>Subject 4</th>
+                                <th>Overall</th>
+                                <th>Trend</th>
+                                <th>Recommendations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Name 1</td>
+                                <td>85% <span class="badge badge-success">+5%</span></td>
+                                <td>72% <span class="badge badge-warning">-2%</span></td>
+                                <td>90% <span class="badge badge-success">+8%</span></td>
+                                <td>78%</td>
+                                <td>81%</td>
+                                <td>📈 Improving</td>
+                                <td>Focus on Science concepts</td>
+                            </tr>
+                            <tr>
+                                <td>Name 2</td>
+                                <td>92% <span class="badge badge-success">+10%</span></td>
+                                <td>88% <span class="badge badge-success">+5%</span></td>
+                                <td>85% <span class="badge badge-success">+3%</span></td>
+                                <td>90%</td>
+                                <td>89%</td>
+                                <td>📈 Excellent</td>
+                                <td>Continue current study pattern</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === TEACHER FEEDBACK PAGE === -->
+    <div id="teacherFeedback" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">💬 Teacher Feedback</div>
+                <div class="nav-links">
+                    <a onclick="showPage('teacherDashboard')">🏠 Dashboard</a>
+                    <a onclick="showPage('gradeInput')">📝 Enter Grades</a>
+                    <a class="active" onclick="showPage('teacherFeedback')">💬 Feedback</a>
+                    <a onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('teacherDashboard')">← Back to Dashboard</button>
+                <h2>💬 Student Feedback & Communication</h2>
+            </div>
+
+            <div class="form-container">
+                <h3>Send Feedback to Student</h3>
+                <form onsubmit="sendFeedback(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Student</label>
+                            <select id="feedbackStudent" required>
+                                <option value="">Choose Student</option>
+                                <option value="Name 1">Name 1</option>
+                                <option value="jane">Name 2</option>
+                                <option value="mike">Name 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Feedback Type</label>
+                            <select id="feedbackType" required>
+                                <option value="positive">Positive Feedback</option>
+                                <option value="improvement">Areas for Improvement</option>
+                                <option value="warning">Academic Warning</option>
+                                <option value="encouragement">Encouragement</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject (Optional)</label>
+                        <select id="feedbackSubject">
+                            <option value="">General Feedback</option>
+                            <option value="Subject 1">Subject 1</option>
+                            <option value="Subject 2">Subject 2</option>
+                            <option value="Subject 3">Subject 3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Feedback</label>
+                        <textarea id="feedbackMessage" rows="4" placeholder="Write detailed feedback for the student..." required style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Suggested Actions (Optional)</label>
+                        <textarea id="suggestedActions" rows="2" placeholder="Suggest actions for improvement..." style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px;"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <button type="submit" class="btn-primary">📤 Send Feedback</button>
+                        <button type="button" class="btn-secondary" onclick="saveDraft()">💾 Save as Draft</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="data-table" style="margin-top: 30px;">
+                <div class="table-header">📨 Sent Feedback History</div>
+                <div class="table-content">
+                    <div class="feedback-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <strong>To: Name 1</strong>
+                            <span class="badge badge-success">Delivered</span>
+                        </div>
+                        <p><strong>Subject:</strong> Subject 1 | <strong>Type:</strong> Improvement Needed</p>
+                        <p>Name 1, I noticed you struggled with algebraic equations in the last quiz. Let's schedule a short session to review these concepts.</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: #666;">
+                            <span>Sent: 2025-11-28</span>
+                            <button class="btn-secondary" style="padding: 5px 10px; font-size: 12px;">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="feedback-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <strong>To: Name 2</strong>
+                            <span class="badge badge-success">Read</span>
+                        </div>
+                        <p><strong>Subject:</strong> Subject 2 | <strong>Type:</strong> Positive Feedback</p>
+                        <p>Excellent work on the lab report! Your analysis was thorough and well-documented. Keep up the great work!</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: #666;">
+                            <span>Sent: 2025-11-25</span>
+                            <button class="btn-secondary" style="padding: 5px 10px; font-size: 12px;">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === STUDENT DASHBOARD === -->
+    <div id="studentDashboard" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">👨‍🎓 Student Dashboard</div>
+                <div class="nav-links">
+                    <a class="active" onclick="showPage('studentDashboard')">🏠 My Dashboard</a>
+                    <a onclick="showPage('studentGrades')">📊 My Grades</a>
+                    <a onclick="showPage('studentAssignments')">📚 Assignments</a>
+                    <a onclick="showPage('studentFeedback')">💬 Feedback</a>
+                    <a onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="welcome-section">
+                <h1 id="studentWelcome">Welcome, Name !</h1>
+                <p>Class 10A | Roll No: 101 | Subject Stream</p>
+                <div style="display: flex; gap: 20px; margin-top: 15px;">
+                    <span class="badge badge-primary">🎯 Target: 90% Overall</span>
+                    <span class="badge badge-success">📅 Next Exam: Dec 20</span>
+                    <span class="badge badge-info">📚 3 Assignments Due</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Overall Progress</h3>
+                    <div class="stat-number">85%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <span class="badge badge-success">Excellent</span>
+                    <small>+5% from last month</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Current GPA</h3>
+                    <div class="stat-number">3.7</div>
+                    <p>Out of 4.0</p>
+                    <span class="badge badge-success">A- Average</span>
+                    <small>Rank: 5/45</small>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed Assignments</h3>
+                    <div class="stat-number">24/30</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%"></div>
+                    </div>
+                    <span class="badge badge-warning">4 pending</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Attendance</h3>
+                    <div class="stat-number">96%</div>
+                    <p>This semester</p>
+                    <span class="badge badge-success">Perfect</span>
+                    <small>2 days absent</small>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📈 My Subject Performance</h3>
+                <div class="chart" id="studentChart">
+                    <!-- Student chart loaded by JS -->
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <span class="badge badge-success" style="margin: 0 5px;">Subject 1: 85%</span>
+                    <span class="badge badge-warning" style="margin: 0 5px;">Subject 2: 72%</span>
+                    <span class="badge badge-success" style="margin: 0 5px;">Subject 3: 90%</span>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <span>📋 Upcoming Assignments & Exams</span>
+                    <button class="btn-primary" onclick="syncCalendar()">📅 Sync to Calendar</button>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Assignment/Exam</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentsTable">
+                            <tr>
+                                <td>Subject 1</td>
+                                <td>Algebra Quiz #4</td>
+                                <td>Dec 15, 2025</td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                                <td><span class="badge badge-danger">High</span></td>
+                                <td><button class="btn-secondary">View Details</button></td>
+                            </tr>
+                            <tr>
+                                <td>Subject 2</td>
+                                <td>Chemistry Lab Report</td>
+                                <td>Dec 18, 2025</td>
+                                <td><span class="badge badge-warning">In Progress</span></td>
+                                <td><span class="badge badge-danger">High</span></td>
+                                <td><button class="btn-secondary" onclick="submitAssignment()">Submit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Subject 3</td>
+                                <td>Essay Writing (Final Draft)</td>
+                                <td>Dec 20, 2025</td>
+                                <td><span class="badge badge-success">Submitted</span></td>
+                                <td><span class="badge badge-success">Low</span></td>
+                                <td><button class="btn-secondary">View Feedback</button></td>
+                            </tr>
+                            <tr>
+                                <td>Subject 4</td>
+                                <td>Chapter 5-6 Test</td>
+                                <td>Dec 22, 2025</td>
+                                <td><span class="badge badge-info">Upcoming</span></td>
+                                <td><span class="badge badge-warning">Medium</span></td>
+                                <td><button class="btn-secondary">Study Materials</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === STUDENT GRADES PAGE === -->
+    <div id="studentGrades" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">📊 My Grades</div>
+                <div class="nav-links">
+                    <a onclick="showPage('studentDashboard')">🏠 Dashboard</a>
+                    <a class="active" onclick="showPage('studentGrades')">📊 My Grades</a>
+                    <a onclick="showPage('studentAssignments')">📚 Assignments</a>
+                    <a onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <button class="back-btn" onclick="showPage('studentDashboard')">← Back to Dashboard</button>
+                <h2>📊 My Academic Performance</h2>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 30px;">
+                <div class="form-group">
+                    <label>Select Term</label>
+                    <select onchange="loadTermGrades(this.value)">
+                        <option value="current">Current Term (2025-26)</option>
+                        <option value="term1">Term 1 (Apr-Jun 2025)</option>
+                        <option value="term2">Term 2 (Jul-Sep 2025)</option>
+                        <option value="term3">Term 3 (Oct-Dec 2025)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>View By</label>
+                    <select onchange="changeGradeView(this.value)">
+                        <option value="subject">Subject-wise</option>
+                        <option value="assignment">Assignment-wise</option>
+                        <option value="timeline">Timeline</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Term Average</h3>
+                    <div class="stat-number">85.2%</div>
+                    <p>Current Term Performance</p>
+                    <span class="badge badge-success">Grade: A</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Highest Score</h3>
+                    <div class="stat-number">95%</div>
+                    <p>English Essay</p>
+                    <span class="badge badge-success">Top 5% of Class</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Lowest Score</h3>
+                    <div class="stat-number">68%</div>
+                    <p>Science Quiz #2</p>
+                    <span class="badge badge-warning">Needs Improvement</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Class Rank</h3>
+                    <div class="stat-number">5/45</div>
+                    <p>Current Standing</p>
+                    <span class="badge badge-success">Top 11%</span>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <span>📋 Detailed Grade Report</span>
+                    <button class="btn-primary" onclick="requestGradeReview()">🔍 Request Review</button>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Assignment/Test</th>
+                                <th>Date</th>
+                                <th>Your Score</th>
+                                <th>Class Average</th>
+                                <th>Grade</th>
+                                <th>Teacher Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Subject 1</td>
+                                <td>Algebra Quiz #3</td>
+                                <td>Nov 30, 2025</td>
+                                <td>85/100</td>
+                                <td>78/100</td>
+                                <td><span class="badge badge-success">A</span></td>
+                                <td>Good work on equations</td>
+                            </tr>
+                            <tr>
+                                <td>Subject 2</td>
+                                <td>Chemistry Lab</td>
+                                <td>Nov 28, 2025</td>
+                                <td>72/100</td>
+                                <td>75/100</td>
+                                <td><span class="badge badge-warning">B-</span></td>
+                                <td>Improve lab documentation</td>
+                            </tr>
+                            <tr>
+                                <td>Subject 3</td>
+                                <td>Essay Writing</td>
+                                <td>Nov 25, 2025</td>
+                                <td>90/100</td>
+                                <td>82/100</td>
+                                <td><span class="badge badge-success">A+</span></td>
+                                <td>Excellent writing skills!</td>
+                            </tr>
+                            <tr>
+                                <td>Subject 4</td>
+                                <td>Chapter Test</td>
+                                <td>Nov 20, 2025</td>
+                                <td>88/100</td>
+                                <td>80/100</td>
+                                <td><span class="badge badge-success">A</span></td>
+                                <td>Good historical analysis</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>📈 Grade Trend Over Time</h3>
+                <div class="chart" id="gradeTrendChart"></div>
+            </div>
+        </div>
+    </div>
+
+<!-- === ADMIN DASHBOARD === -->
+<div id="adminDashboard" class="dashboard">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">⚙ Admin Dashboard</div>
+            <div class="nav-links">
+                <a class="active" onclick="showPage('adminDashboard')">🏠 Dashboard</a>
+                <a onclick="showPage('userManagement')">👥 Users</a>
+                <a onclick="showPage('systemSettings')">⚙ Settings</a>
+                <a onclick="showPage('adminReports')">📈 Analytics</a>
+                <a onclick="showPage('adminLogs')">📋 Logs</a>
+                <a onclick="logout()">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <h1 id="adminWelcome">Welcome, System Administrator!</h1>
+            <p>Manage EduTrack system settings, users, and analytics</p>
+            <div style="display: flex; gap: 20px; margin-top: 15px;">
+                <span class="badge badge-primary">🛡️ System Status: Active</span>
+                <span class="badge badge-success">📊 Last Backup: Today</span>
+                <span class="badge badge-info">👥 Active Users: 45</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="border-left: 4px solid #667eea;">
+                <h3>Total Users</h3>
+                <div class="stat-number">320</div>
+                <p>Registered in system</p>
+                <div style="margin-top: 10px;">
+                    <span class="badge badge-primary">Teachers: 25</span>
+                    <span class="badge badge-success" style="margin-left: 5px;">Students: 290</span>
+                    <span class="badge badge-danger" style="margin-left: 5px;">Admins: 5</span>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="border-left: 4px solid #28a745;">
+                <h3>System Uptime</h3>
+                <div class="stat-number">99.8%</div>
+                <p>Last 30 days</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 99.8%"></div>
+                </div>
+                <small>🟢 All systems operational</small>
+            </div>
+            
+            <div class="stat-card" style="border-left: 4px solid #ffc107;">
+                <h3>Storage Usage</h3>
+                <div class="stat-number">2.4 GB</div>
+                <p>Database size</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 48%"></div>
+                </div>
+                <small>48% of 5GB limit</small>
+            </div>
+            
+            <div class="stat-card" style="border-left: 4px solid #dc3545;">
+                <h3>Security Status</h3>
+                <div class="stat-number">Protected</div>
+                <p>Firewall active</p>
+                <div style="margin-top: 10px;">
+                    <span class="badge badge-success">SSL: Valid</span>
+                    <span class="badge badge-success" style="margin-left: 5px;">2FA: Enabled</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-container" style="flex: 2;">
+                <h3>📊 Quick System Metrics</h3>
+                <table style="width: 100%;">
+                    <tr><td>Daily Active Users</td><td>145</td><td><span class="badge badge-success">+12%</span></td></tr>
+                    <tr><td>Average Response Time</td><td>120ms</td><td><span class="badge badge-success">Optimal</span></td></tr>
+                    <tr><td>Pending Notifications</td><td>23</td><td><span class="badge badge-warning">Review needed</span></td></tr>
+                    <tr><td>Failed Login Attempts</td><td>5</td><td><span class="badge badge-danger">High</span></td></tr>
+                </table>
+            </div>
+            
+            <div class="form-container" style="flex: 1;">
+                <h3>🚀 Quick Actions</h3>
+                <button class="btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="runSystemBackup()">🔄 Backup System</button>
+                <button class="btn-secondary" style="width: 100%; margin-bottom: 10px;" onclick="clearSystemCache()">🗑️ Clear Cache</button>
+                <button class="btn-success" style="width: 100%; margin-bottom: 10px;" onclick="sendSystemAnnouncement()">📢 Send Announcement</button>
+                <button class="btn-danger" style="width: 100%;" onclick="toggleMaintenanceMode()">🔧 Maintenance Mode</button>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <div class="table-header">
+                <span>📋 Recent System Activities</span>
+                <button class="btn-secondary" onclick="refreshLogs()">🔄 Refresh</button>
+            </div>
+            <div class="table-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User</th>
+                            <th>Activity</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="systemLogs">
+                        <tr>
+                            <td>2025-12-01 14:30</td>
+                            <td>admin</td>
+                            <td>System backup completed</td>
+                            <td>192.168.1.1</td>
+                            <td><span class="badge badge-success">Success</span></td>
+                        </tr>
+                        <tr>
+                            <td>2025-12-01 10:15</td>
+                            <td>Name 1</td>
+                            <td>Grade submission (Math Quiz)</td>
+                            <td>192.168.1.10</td>
+                            <td><span class="badge badge-success">Success</span></td>
+                        </tr>
+                        <tr>
+                            <td>2025-12-01 09:45</td>
+                            <td>Unknown</td>
+                            <td>Failed login attempt</td>
+                            <td>103.21.34.5</td>
+                            <td><span class="badge badge-danger">Blocked</span></td>
+                        </tr>
+                        <tr>
+                            <td>2025-11-30 16:20</td>
+                            <td>Name 2</td>
+                            <td>Report generated</td>
+                            <td>192.168.1.25</td>
+                            <td><span class="badge badge-success">Success</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- === USER MANAGEMENT PAGE === -->
+<div id="userManagement" class="dashboard">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">👥 User Management</div>
+            <div class="nav-links">
+                <a onclick="showPage('adminDashboard')">🏠 Dashboard</a>
+                <a class="active" onclick="showPage('userManagement')">👥 Users</a>
+                <a onclick="showPage('systemSettings')">⚙ Settings</a>
+                <a onclick="logout()">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="page-header">
+            <button class="back-btn" onclick="showPage('adminDashboard')">← Back to Dashboard</button>
+            <h2>👥 Manage System Users</h2>
+        </div>
+
+        <div class="form-container">
+            <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                    <input type="text" id="userSearch" placeholder="🔍 Search users by name, email, or role..." 
+                           style="width: 100%;" onkeyup="searchUsers()">
+                </div>
+                <div class="form-group">
+                    <button class="btn-primary" onclick="openAddUserModal()">➕ Add New User</button>
+                </div>
+                <div class="form-group">
+                    <button class="btn-secondary" onclick="exportUsers()">📥 Export Users</button>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <span>User Accounts (Total: 320)</span>
+                    <select onchange="filterUsersByRole(this.value)" style="padding: 5px; border-radius: 5px;">
+                        <option value="all">All Roles</option>
+                        <option value="teacher">Teachers Only</option>
+                        <option value="student">Students Only</option>
+                        <option value="admin">Admins Only</option>
+                    </select>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr>
+                                <td>ADM001</td>
+                                <td>System Administrator</td>
+                                <td>admin</td>
+                                <td>admin@edutrack.edu</td>
+                                <td><span class="badge badge-danger">Admin</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2025-12-01 14:30</td>
+                                <td>
+                                    <button class="btn-secondary" onclick="editUser('ADM001')">Edit</button>
+                                    <button class="btn-danger" onclick="deleteUser('ADM001')">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>TCH025</td>
+                                <td>Name Main</td>
+                                <td>Eris</td>
+                                <td>Er@edutrack.edu</td>
+                                <td><span class="badge badge-primary">Teacher</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2025-12-01 10:15</td>
+                                <td>
+                                    <button class="btn-secondary" onclick="editUser('TCH025')">Edit</button>
+                                    <button class="btn-warning" onclick="resetPassword('TCH025')">Reset PW</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>STU101</td>
+                                <td>Name Main</td>
+                                <td>ER.v</td>
+                                <td>Erm.v@edutrack.edu</td>
+                                <td><span class="badge badge-success">Student</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2025-11-30 09:20</td>
+                                <td>
+                                    <button class="btn-secondary" onclick="editUser('STU101')">Edit</button>
+                                    <button class="btn-danger" onclick="suspendUser('STU101')">Suspend</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- === SYSTEM SETTINGS PAGE === -->
+<div id="systemSettings" class="dashboard">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">⚙ System Settings</div>
+            <div class="nav-links">
+                <a onclick="showPage('adminDashboard')">🏠 Dashboard</a>
+                <a onclick="showPage('userManagement')">👥 Users</a>
+                <a class="active" onclick="showPage('systemSettings')">⚙ Settings</a>
+                <a onclick="logout()">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="page-header">
+            <button class="back-btn" onclick="showPage('adminDashboard')">← Back to Dashboard</button>
+            <h2>⚙ System Configuration</h2>
+        </div>
+
+        <div class="form-container">
+            <h3>🔐 Security Settings</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Two-Factor Authentication</label>
+                    <select id="2faSetting">
+                        <option value="enabled" selected>Enabled for all users</option>
+                        <option value="optional">Optional</option>
+                        <option value="disabled">Disabled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password Policy</label>
+                    <select id="passwordPolicy">
+                        <option value="strong">Strong (8+ chars, special symbols)</option>
+                        <option value="medium" selected>Medium (6+ chars)</option>
+                        <option value="weak">Weak (4+ chars)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Session Timeout (minutes)</label>
+                <input type="number" id="sessionTimeout" value="30" min="5" max="240">
+            </div>
+
+            <h3 style="margin-top: 30px;">📧 Email Settings</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>SMTP Server</label>
+                    <input type="text" id="smtpServer" value="smtp.gmail.com">
+                </div>
+                <div class="form-group">
+                    <label>Port</label>
+                    <input type="number" id="smtpPort" value="587">
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">🔄 Backup Settings</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Auto Backup Frequency</label>
+                    <select id="backupFrequency">
+                        <option value="daily">Daily</option>
+                        <option value="weekly" selected>Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Retain Backups For</label>
+                    <select id="backupRetention">
+                        <option value="7">7 days</option>
+                        <option value="30" selected>30 days</option>
+                        <option value="90">90 days</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn-primary" onclick="saveSystemSettings()">💾 Save Settings</button>
+                <button class="btn-secondary" onclick="restoreDefaults()">🔄 Restore Defaults</button>
+                <button class="btn-danger" onclick="testEmailSettings()">📧 Test Email</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- === ADD USER MODAL === -->
+<div id="addUserModal" class="grade-edit-modal">
+    <div class="grade-edit-box" style="max-width: 600px;">
+        <h3>➕ Add New User</h3>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="newFirstName" placeholder="Enter first name">
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="newLastName" placeholder="Enter last name">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="newUsername" placeholder="Choose username">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="newEmail" placeholder="user@edutrack.edu">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Role</label>
+                <select id="newUserRole">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Class/Section (for students)</label>
+                <input type="text" id="newUserClass" placeholder="e.g., 10A">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Initial Password</label>
+            <input type="password" id="newUserPassword" placeholder="Set initial password">
+            <small>User will be prompted to change on first login</small>
+        </div>
+        
+        <div class="form-group">
+            <label>Send Welcome Email</label>
+            <input type="checkbox" id="sendWelcomeEmail" checked> Yes, send account details via email
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-top: 20px;">
+            <button class="btn-primary" onclick="createNewUser()">✅ Create User</button>
+            <button class="btn-secondary" onclick="closeAddUserModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+    <!-- === GRADE EDIT MODAL === -->
+    <div id="gradeEditModal" class="grade-edit-modal">
+        <div class="grade-edit-box">
+            <h3>✏️ Edit Grade</h3>
+            <p><strong>Student:</strong> <span id="editStudentName">Name 1 Doe</span></p>
+            <p><strong>Assignment:</strong> <span id="editAssignment">Mathematics Quiz #3</span></p>
+            
+            <div class="form-group">
+                <label>New Grade (0-100)</label>
+                <input type="number" id="newGrade" min="0" max="100" value="85">
+            </div>
+            
+            <div class="form-group">
+                <label>Reason for Change</label>
+                <select id="editReason">
+                    <option value="correction">Error Correction</option>
+                    <option value="reassessment">Reassessment</option>
+                    <option value="late_submission">Late Submission</option>
+                    <option value="extra_credit">Extra Credit</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Additional Notes</label>
+                <textarea id="editNotes" rows="3" placeholder="Explain the reason for grade change..."></textarea>
+            </div>
+            
+            <div class="grade-history">
+                <h4>📜 Grade History</h4>
+                <div class="history-item">Original: 85% (Nov 30, 10:30 AM by Mr. Main)</div>
+                <div class="history-item">Edited: 88% (Dec 1, 2:15 PM by Mr. Sharma - Extra credit added)</div>
+                <div class="history-item">Current: 85%</div>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button class="btn-primary" onclick="saveGradeEdit()">💾 Save Changes</button>
+                <button class="btn-secondary" onclick="closeGradeModal()">Cancel</button>
+                <button class="btn-danger" onclick="revertGrade()">↩️ Revert to Original</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- === JAVASCRIPT === -->
+    <script>
+        // Current user data
+        let currentUser = null;
+        let gradeEditHistory = {};
+
+        // Login function
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.querySelector('input[name="role"]:checked').value;
+            
+            if (!username || !password) {
+                showNotification('Please enter both username and password', 'error');
+                return;
+            }
+            
+            // Store user data
+            currentUser = {
+                username: username,
+                role: role,
+                loginTime: new Date()
+            };
+            
+            // Show success message
+            showNotification(`Welcome ${username}! Login successful as ${role}`, 'success');
+            
+            // Hide login page
+            document.getElementById('loginPage').style.display = 'none';
+            
+            // Show appropriate dashboard based on role
+            setTimeout(() => {
+                if (role === 'teacher') {
+                    showPage('teacherDashboard');
+                    document.getElementById('teacherWelcome').textContent = `Welcome, Mr. ${username}!`;
+                    loadTeacherData();
+                } else if (role === 'student') {
+                    showPage('studentDashboard');
+                    document.getElementById('studentWelcome').textContent = `Welcome, ${username}!`;
+                    loadStudentData();
+                }
+            }, 1000);
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            // Hide all dashboards
+            const pages = document.querySelectorAll('.dashboard');
+            pages.forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Set current date for forms
+            if (pageId === 'gradeInput') {
+                document.getElementById('dueDate').valueAsDate = new Date();
+            }
+        }
+
+        // Load teacher data
+        function loadTeacherData() {
+            // Load student table
+            const students = [
+                { name: 'Name 1 Doe', math: 85, science: 72, english: 90, progress: 78, status: 'good' },
+                { name: 'Jane Smith', math: 92, science: 88, english: 85, progress: 92, status: 'excellent' },
+                { name: 'Mike Name 1son', math: 78, science: 65, english: 82, progress: 68, status: 'needs_attention' },
+                { name: 'Sarah Brown', math: 95, science: 90, english: 88, progress: 95, status: 'excellent' },
+                { name: 'Alex Wilson', math: 88, science: 76, english: 79, progress: 82, status: 'good' }
+            ];
+            
+            const tbody = document.getElementById('studentTable');
+            if (tbody) {
+                tbody.innerHTML = students.map(student => {
+                    let statusBadge = '';
+                    if (student.status === 'excellent') statusBadge = '<span class="badge badge-success">Excellent</span>';
+                    else if (student.status === 'good') statusBadge = '<span class="badge badge-primary">Good</span>';
+                    else statusBadge = '<span class="badge badge-warning">Needs Attention</span>';
+                    
+                    return `
+                        <tr>
+                            <td>${student.name}</td>
+                            <td>${student.math}%</td>
+                            <td>${student.science}%</td>
+                            <td>${student.english}%</td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${student.progress}%"></div>
+                                </div>
+                                ${student.progress}%
+                            </td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                <button class="btn-secondary" onclick="viewStudent('${student.name}')">View</button>
+                                <button class="btn-primary" onclick="messageStudent('${student.name}')">Message</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            
+            // Load performance chart
+            const chart = document.getElementById('performanceChart');
+            if (chart) {
+                const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const scores = [72, 75, 78, 76, 78, 80];
+                
+                chart.innerHTML = '';
+                scores.forEach((score, index) => {
+                    const bar = document.createElement('div');
+                    bar.className = 'chart-bar';
+                    bar.style.height = `${score}%`;
+                    bar.style.left = `${index * 60 + 50}px`;
+                    bar.title = `${months[index]}: ${score}%`;
+                    chart.appendChild(bar);
+                });
+            }
+        }
+
+        // Load student data
+        function loadStudentData() {
+            // Load student chart
+            const chart = document.getElementById('studentChart');
+            if (chart) {
+                const subjects = ['Math', 'Science', 'English', 'History', 'Computer'];
+                const scores = [85, 72, 90, 78, 95];
+                
+                chart.innerHTML = '';
+                scores.forEach((score, index) => {
+                    const bar = document.createElement('div');
+                    bar.className = 'chart-bar';
+                    bar.style.height = `${score}%`;
+                    bar.style.left = `${index * 60 + 50}px`;
+                    bar.style.backgroundColor = score >= 80 ? '#4caf50' : score >= 70 ? '#ffa726' : '#ff6b6b';
+                    bar.title = `${subjects[index]}: ${score}%`;
+                    chart.appendChild(bar);
+                });
+            }
+        }
+
+        // Grade editing functions
+        function showGradeEditWarning(input) {
+            const originalValue = input.defaultValue || '';
+            const newValue = input.value;
+            
+            if (originalValue && newValue !== originalValue) {
+                showNotification(
+                    `Grade changed from ${originalValue} to ${newValue}. Click "Save All Grades" to confirm.`,
+                    'warning'
+                );
+            }
+        }
+
+        function submitGrades(event) {
+            event.preventDefault();
+            
+            const subject = document.getElementById('subjectSelect').value;
+            const assignmentType = document.getElementById('assignmentType').value;
+            const maxMarks = document.getElementById('maxMarks').value;
+            const comments = document.getElementById('teacherComments').value;
+            
+            // Collect grades
+            const grades = [];
+            const gradeInputs = document.querySelectorAll('.grade-input');
+            gradeInputs.forEach(input => {
+                if (input.value) {
+                    grades.push(parseInt(input.value));
+                }
+            });
+            
+            if (grades.length === 0) {
+                showNotification('Please enter at least one grade', 'error');
+                return;
+            }
+            
+            // Calculate average
+            const average = grades.reduce((a, b) => a + b, 0) / grades.length;
+            
+            showNotification(
+                `✅ Grades submitted successfully! Average: ${average.toFixed(1)}%`,
+                'success'
+            );
+            
+            // Log grade submission
+            console.log('Grades submitted:', {
+                subject,
+                assignmentType,
+                maxMarks,
+                average,
+                count: grades.length,
+                comments
+            });
+        }
+
+        function editGrades(assignmentId) {
+            document.getElementById('gradeEditModal').style.display = 'flex';
+            document.getElementById('editAssignment').textContent = assignmentId;
+        }
+
+        function saveGradeEdit() {
+            const newGrade = document.getElementById('newGrade').value;
+            const reason = document.getElementById('editReason').value;
+            const notes = document.getElementById('editNotes').value;
+            
+            if (!newGrade) {
+                showNotification('Please enter a valid grade', 'error');
+                return;
+            }
+            
+            // In real application, you would:
+            // 1. Save to database
+            // 2. Log the change
+            // 3. Notify student (if enabled)
+            // 4. Update reports
+            
+            showNotification(
+                `✅ Grade updated to ${newGrade}%. Reason: ${reason}. ${notes ? 'Notes: ' + notes : ''}`,
+                'success'
+            );
+            
+            // Log grade edit
+            const editLog = {
+                student: document.getElementById('editStudentName').textContent,
+                assignment: document.getElementById('editAssignment').textContent,
+                oldGrade: 85, // This would come from database
+                newGrade: parseInt(newGrade),
+                reason: reason,
+                notes: notes,
+                timestamp: new Date().toISOString(),
+                editedBy: currentUser.username
+            };
+            
+            console.log('Grade edit logged:', editLog);
+            
+            closeGradeModal();
+        }
+
+        function closeGradeModal() {
+            document.getElementById('gradeEditModal').style.display = 'none';
+        }
+
+        function revertGrade() {
+            document.getElementById('newGrade').value = 85;
+            showNotification('Grade reverted to original value', 'info');
+        }
+
+        function previewGrades() {
+            showNotification('Opening grade preview...', 'info');
+        }
+
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all entered grades?')) {
+                document.querySelectorAll('.grade-input').forEach(input => {
+                    input.value = '';
+                });
+                document.getElementById('teacherComments').value = '';
+                showNotification('Form cleared successfully', 'info');
+            }
+        }
+
+        function loadStudentsForSubject() {
+            const subject = document.getElementById('subjectSelect').value;
+            showNotification(`Loading students for ${subject}...`, 'info');
+        }
+
+        function viewGradeHistory(student, subject) {
+            showNotification(`Viewing grade history for ${student} (${subject})...`, 'info');
+        }
+
+        function exportData() {
+            showNotification('Exporting data as CSV...', 'info');
+        }
+
+        function generatePDF() {
+            showNotification('Generating PDF report...', 'info');
+        }
+
+        function printReport() {
+            showNotification('Opening print preview...', 'info');
+        }
+
+        function showAtRiskStudents() {
+            showNotification('Showing students needing attention...', 'info');
+        }
+
+        function loadClassReport(className) {
+            showNotification(`Loading report for ${className}...`, 'info');
+        }
+
+        function updateReportPeriod(period) {
+            showNotification(`Updating report for last ${period} days...`, 'info');
+        }
+
+        // Student functions
+        function submitAssignment() {
+            showNotification('Opening assignment submission form...', 'info');
+        }
+
+        function syncCalendar() {
+            showNotification('Syncing assignments to calendar...', 'info');
+        }
+
+        function requestGradeReview() {
+            showNotification('Opening grade review request form...', 'info');
+        }
+
+        function loadTermGrades(term) {
+            showNotification(`Loading grades for ${term}...`, 'info');
+        }
+
+        function changeGradeView(view) {
+            showNotification(`Switching to ${view} view...`, 'info');
+        }
+
+        // Feedback functions
+        function sendFeedback(event) {
+            event.preventDefault();
+            const student = document.getElementById('feedbackStudent').value;
+            const type = document.getElementById('feedbackType').value;
+            const message = document.getElementById('feedbackMessage').value;
+            
+            showNotification(`✅ Feedback sent to student successfully!`, 'success');
+        }
+
+        function saveDraft() {
+            showNotification('Feedback saved as draft', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.borderLeftColor = 
+                type === 'error' ? '#ff6b6b' : 
+                type === 'success' ? '#4caf50' : 
+                type === 'warning' ? '#ffa726' : '#667eea';
+            
+            notification.innerHTML = `
+                <strong>${type.toUpperCase()}:</strong> ${message}
+                <button onclick="this.parentElement.remove()" style="margin-left: 10px; background: none; border: none; cursor: pointer;">×</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            document.querySelectorAll('.dashboard').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            showNotification('You have been logged out successfully', 'info');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('EduTrack - Complete System Loaded!');
+            // Set default date for grade input
+            const today = new Date();
+            const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+            document.getElementById('dueDate').valueAsDate = nextWeek;
+        });
+        // ================== ADMIN FUNCTIONS ==================
+
+// Admin login redirect
+if (role === 'admin') {
+    showPage('adminDashboard');
+    document.getElementById('adminWelcome').textContent = `Welcome, Admin ${username}!`;
+    loadAdminDashboard();
+}
+
+// Load admin dashboard data
+function loadAdminDashboard() {
+    // Load system logs
+    updateSystemLogs();
+    
+    // Update real-time stats
+    updateAdminStats();
+}
+
+function updateSystemLogs() {
+    // This would fetch logs from server in real app
+    console.log('Loading system logs...');
+}
+
+function updateAdminStats() {
+    // Update admin dashboard stats
+    const stats = {
+        totalUsers: 320,
+        activeUsers: 145,
+        systemUptime: '99.8%',
+        storageUsed: '2.4 GB'
+    };
+    
+    // Update stats display if elements exist
+    const statElements = {
+        'totalUsers': document.querySelector('.stat-number:first-child'),
+        'systemUptime': document.querySelectorAll('.stat-number')[1],
+        'storageUsed': document.querySelectorAll('.stat-number')[2]
+    };
+    
+    for (const [key, element] of Object.entries(statElements)) {
+        if (element && stats[key]) {
+            element.textContent = stats[key];
+        }
+    }
+}
+
+// Admin functions
+function runSystemBackup() {
+    showNotification('Starting system backup... This may take a few minutes.', 'info');
+    setTimeout(() => {
+        showNotification('✅ System backup completed successfully! Backup saved to /backups/2025-12-01', 'success');
+    }, 2000);
+}
+
+function clearSystemCache() {
+    if (confirm('Are you sure you want to clear all system cache?')) {
+        showNotification('System cache cleared successfully', 'success');
+    }
+}
+
+function sendSystemAnnouncement() {
+    const message = prompt('Enter system announcement message:');
+    if (message) {
+        showNotification(`📢 System announcement sent to all users: "${message}"`, 'success');
+    }
+}
+
+function toggleMaintenanceMode() {
+    const isMaintenance = confirm('Toggle maintenance mode? System will be unavailable during maintenance.');
+    if (isMaintenance) {
+        showNotification('🛑 Maintenance mode enabled. Users will see maintenance page.', 'warning');
+    } else {
+        showNotification('✅ Maintenance mode disabled. System is now available.', 'success');
+    }
+}
+
+function refreshLogs() {
+    showNotification('Refreshing system logs...', 'info');
+    updateSystemLogs();
+}
+
+// User management functions
+function searchUsers() {
+    const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('#usersTable tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+}
+
+function filterUsersByRole(role) {
+    const rows = document.querySelectorAll('#usersTable tr');
+    
+    rows.forEach(row => {
+        if (role === 'all') {
+            row.style.display = '';
+        } else {
+            const roleCell = row.querySelector('.badge');
+            if (roleCell) {
+                const userRole = roleCell.textContent.toLowerCase();
+                row.style.display = userRole.includes(role) ? '' : 'none';
+            }
+        }
+    });
+}
+
+function openAddUserModal() {
+    document.getElementById('addUserModal').style.display = 'flex';
+}
+
+function closeAddUserModal() {
+    document.getElementById('addUserModal').style.display = 'none';
+}
+
+function createNewUser() {
+    const firstName = document.getElementById('newFirstName').value;
+    const lastName = document.getElementById('newLastName').value;
+    const username = document.getElementById('newUsername').value;
+    const email = document.getElementById('newEmail').value;
+    const role = document.getElementById('newUserRole').value;
+    const password = document.getElementById('newUserPassword').value;
+    
+    if (!firstName || !lastName || !username || !email || !password) {
+        showNotification('Please fill all required fields', 'error');
+        return;
+    }
+    
+    // In real app, you would send this to server
+    const newUser = {
+        id: generateUserId(role),
+        name: `${firstName} ${lastName}`,
+        username: username,
+        email: email,
+        role: role,
+        status: 'active',
+        created: new Date().toISOString()
+    };
+    
+    showNotification(`✅ User "${firstName} ${lastName}" created successfully as ${role}`, 'success');
+    closeAddUserModal();
+    
+    // Clear form
+    document.getElementById('newFirstName').value = '';
+    document.getElementById('newLastName').value = '';
+    document.getElementById('newUsername').value = '';
+    document.getElementById('newEmail').value = '';
+    document.getElementById('newUserPassword').value = '';
+}
+
+function generateUserId(role) {
+    const prefixes = {
+        'admin': 'ADM',
+        'teacher': 'TCH',
+        'student': 'STU'
+    };
+    
+    const prefix = prefixes[role] || 'USR';
+    const randomNum = Math.floor(Math.random() * 1000);
+    return `${prefix}${randomNum.toString().padStart(3, '0')}`;
+}
+
+function editUser(userId) {
+    showNotification(`Editing user: ${userId}`, 'info');
+    // In real app, open edit modal with user data
+}
+
+function deleteUser(userId) {
+    if (confirm(`Are you sure you want to delete user ${userId}? This action cannot be undone.`)) {
+        showNotification(`User ${userId} deleted successfully`, 'success');
+    }
+}
+
+function resetPassword(userId) {
+    if (confirm(`Reset password for user ${userId}? They will receive an email with reset instructions.`)) {
+        showNotification(`Password reset email sent to user ${userId}`, 'success');
+    }
+}
+
+function suspendUser(userId) {
+    if (confirm(`Suspend user ${userId}? They will not be able to login until unsuspended.`)) {
+        showNotification(`User ${userId} suspended successfully`, 'warning');
+    }
+}
+
+function exportUsers() {
+    showNotification('Exporting user list as CSV file...', 'info');
+    setTimeout(() => {
+        showNotification('✅ Users exported successfully. Download started.', 'success');
+    }, 1000);
+}
+
+// System settings functions
+function saveSystemSettings() {
+    const twoFactor = document.getElementById('2faSetting').value;
+    const passwordPolicy = document.getElementById('passwordPolicy').value;
+    const sessionTimeout = document.getElementById('sessionTimeout').value;
+    
+    // In real app, save to server
+    showNotification('✅ System settings saved successfully', 'success');
+}
+
+function restoreDefaults() {
+    if (confirm('Restore all system settings to defaults?')) {
+        document.getElementById('2faSetting').value = 'enabled';
+        document.getElementById('passwordPolicy').value = 'medium';
+        document.getElementById('sessionTimeout').value = '30';
+        showNotification('✅ Default settings restored', 'success');
+    }
+}
+
+function testEmailSettings() {
+    showNotification('Testing email configuration...', 'info');
+    setTimeout(() => {
+        showNotification('✅ Test email sent successfully! Check your inbox.', 'success');
+    }, 1500);
+}
+    </script>
+</body>
+</html>
